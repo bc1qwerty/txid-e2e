@@ -1,4 +1,8 @@
 import { test, expect } from '../fixtures';
+import type { Page } from '@playwright/test';
+
+// 공개 데이터의 줄 하나: 시험이 읽는 칸만 느슨하게.
+type Row = Record<string, any>;
 
 // 2026-11-28: 주소가 my.txid.uk 로 바뀌었다(옛 social.txid.uk, 이름도 「발자국」→「my」). 파일 이름은 배포 규약(tests/<앱 이름>.spec.ts)이라 그대로.
 //   SOCIAL_BASE 는 주소를 옮기는 동안 옛 주소로 시험하려고 둔다.
@@ -112,7 +116,7 @@ test.describe('my.txid.uk (apps/social)', () => {
   });
 
   // ── 2026-11-27 에 더한 것들: 합계 단추·대회 비교·추이 묶음·상세 묶음·심박 기준 ──
-  const stats = (page) => page.locator('#pStats .p-stat b').evaluateAll((els) => els.map((e) => parseFloat(e.textContent!.replace(/,/g, ''))));
+  const stats = (page: Page) => page.locator('#pStats .p-stat b').evaluateAll((els: Element[]) => els.map((e) => parseFloat(e.textContent!.replace(/,/g, ''))));
 
   test('합계 단추(하이킹·걷기)는 활동 수·거리·누적고도·운동 시간을 함께 바꾼다, 기본은 둘 다 포함', async ({ page }) => {
     await page.goto(BASE + '/@seowondeuk/#fit');
@@ -137,7 +141,7 @@ test.describe('my.txid.uk (apps/social)', () => {
     const pub = await (await request.get(API + '/public')).json();
     await page.goto(BASE + '/@seowondeuk/#fit');
     await expect(page.locator('#oRaces .card').first()).toBeVisible();
-    const withHalves = pub.activities.filter((a) => a.race && Array.isArray(a.halves)).length;
+    const withHalves = pub.activities.filter((a: Row) => a.race && Array.isArray(a.halves)).length;
     if (withHalves >= 2) await expect(page.locator('.rc-table tbody tr')).toHaveCount(withHalves);
     if (pub.next && pub.next.title) {
       await expect(page.locator('.o-next .nx-title')).toHaveText(pub.next.title);
@@ -167,7 +171,7 @@ test.describe('my.txid.uk (apps/social)', () => {
 
   test('상세: 숫자 칸이 묶음으로 나뉘고 심박 구간은 그날의 역치 기준', async ({ page, request }) => {
     const pub = await (await request.get(API + '/public')).json();
-    const race = pub.activities.find((a) => a.race);
+    const race = pub.activities.find((a: Row) => a.race);
     await page.goto(BASE + '/@seowondeuk/#' + race.id);
     await expect(page.locator('#dIn .d-stats .d-group')).toHaveText(['기록', '코스', '몸', '발놀림']);
     // 묶음마다 빈 칸이 남지 않는다: 칸 수가 홀수면 마지막 칸이 한 줄을 쓴다.
@@ -235,7 +239,7 @@ test.describe('my.txid.uk (apps/social)', () => {
     for (const [kind, ok] of Object.entries(allow)) {
       for (const row of pub.profile[kind] ?? []) for (const k of Object.keys(row)) expect([...ok, ...common], `${kind}.${k}`).toContain(k);
     }
-    const mainCerts = (pub.profile.certs ?? []).filter((c) => c.main !== false), restCerts = (pub.profile.certs ?? []).filter((c) => c.main === false);
+    const mainCerts = (pub.profile.certs ?? []).filter((c: Row) => c.main !== false), restCerts = (pub.profile.certs ?? []).filter((c: Row) => c.main === false);
     await page.goto(BASE + '/@seowondeuk/#career');
     await expect(page.locator('#careerView .cv-cert')).toHaveCount(mainCerts.length + (pub.profile.grades ?? []).length + (pub.profile.tests ?? []).length); // 주요 자격증·등급·어학 카드
     // 나머지 자격(main:false)은 눌러서 펼치는 날짜순 목록으로.
@@ -246,7 +250,7 @@ test.describe('my.txid.uk (apps/social)', () => {
       await expect(rest.locator('li')).toHaveCount(restCerts.length);
     } else await expect(rest).toHaveCount(0);
     // 오래된 교육은 «이전 교육» 으로 접혀 있고, 펼치면 나머지가 다 나온다(2026-11-28).
-    const done = (pub.profile.training ?? []).filter((r) => !r.planned).length;
+    const done = (pub.profile.training ?? []).filter((r: Row) => !r.planned).length;
     const old = page.locator('#careerView .cv-old');
     if (await old.count()) {
       const open = await page.locator('#careerView .cv-yr:visible li').count();
