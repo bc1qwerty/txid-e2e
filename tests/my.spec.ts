@@ -61,11 +61,11 @@ test.describe('my.txid.uk (apps/my)', () => {
     await expect(page.locator('#tabGear')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#chips')).toBeHidden(); // 종류 필터는 장비와 무관하다
     const pub: Row = await (await request.get(API + '/public')).json();
-    await expect(page.locator('#gearView .g-list li')).toHaveCount(pub.kit.length + pub.gear.length);
+    await expect(page.locator('#gearView li.g-item')).toHaveCount(pub.kit.length + pub.gear.length);
     expect(pub.kit.length).toBeGreaterThan(0);
     for (const g of pub.kit) expect(Object.keys(g).filter((k) => !['type', 'name', 'from', 'to', 'uses', 'n', 'km', 'sec', 'last', 'desc', 'specs'].includes(k)), g.name).toEqual([]);
     // 제원은 접혀 있다가 누르면 펴진다.
-    const spec = page.locator('#gearView details.g-spec').first();
+    const spec = page.locator('#gearView details.g-d').first();
     await expect(spec.locator('dl')).toBeHidden();
     await spec.locator('summary').click();
     await expect(spec.locator('dd').first()).toBeVisible();
