@@ -63,7 +63,12 @@ test.describe('my.txid.uk (apps/my)', () => {
     const pub: Row = await (await request.get(API + '/public')).json();
     await expect(page.locator('#gearView .g-list li')).toHaveCount(pub.kit.length + pub.gear.length);
     expect(pub.kit.length).toBeGreaterThan(0);
-    for (const g of pub.kit) expect(Object.keys(g).filter((k) => !['type', 'name', 'from', 'to', 'uses', 'n', 'km', 'sec', 'last'].includes(k)), g.name).toEqual([]);
+    for (const g of pub.kit) expect(Object.keys(g).filter((k) => !['type', 'name', 'from', 'to', 'uses', 'n', 'km', 'sec', 'last', 'desc', 'specs'].includes(k)), g.name).toEqual([]);
+    // 제원은 접혀 있다가 누르면 펴진다.
+    const spec = page.locator('#gearView details.g-spec').first();
+    await expect(spec.locator('dl')).toBeHidden();
+    await spec.locator('summary').click();
+    await expect(spec.locator('dd').first()).toBeVisible();
     await page.locator('#tabStats').click();
     await expect(page.locator('#chips')).toBeVisible();
   });
