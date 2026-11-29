@@ -38,7 +38,7 @@ test.describe('locale-helpers selftest', () => {
   });
 
   test('튕긴 곳의 응답이 느려도 실패로 잡힌다', async ({ page }) => {
-    // 구간이 끝날 때 주소·lang 은 아직 옛 문서(/ko-slow/, ko)다 — 이동 요청을 봐야 잡힌다.
+    // 구간이 끝날 때 주소·lang 은 아직 옛 문서(/ko-slow/, ko)다. 이동 요청을 봐야 잡힌다.
     await expect(expectLocaleLanding(page, BASE, '/ko-slow/')).rejects.toThrow(/튕겼다/);
   });
 

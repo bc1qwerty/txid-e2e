@@ -25,10 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
       # 브라우저를 캐시한다. 2026-08-19 에 이 단계가 30분을 매달려 job 타임아웃을
-      # 통째로 먹었다 — 같은 날 learn.txid.uk·private-shop 도 같은 자리에서 걸렸으니
+      # 통째로 먹었다. 같은 날 learn.txid.uk·private-shop 도 같은 자리에서 걸렸으니
       # 리포별 설정 문제가 아니라 apt/CDN 이 나쁜 날로 읽힌다. 그리고 그런 날이야말로
       # **무인 야간 스모크가 견뎌야 하는 날**이다. 아무도 안 보고 있기 때문이다.
-      # ⚠캐시 키는 package-lock.json 이고 GitHub 은 7일 미사용 엔트리를 evict 한다 —
+      # ⚠캐시 키는 package-lock.json 이고 GitHub 은 7일 미사용 엔트리를 evict 한다.
       # 워크플로가 오래 죽어 있으면 캐시도 같이 사라져서, 복구 첫 실행은 항상 캐시
       # 미스로 시작한다(이번이 정확히 그 경우였다).
       - name: Cache Playwright browsers
@@ -46,7 +46,7 @@ jobs:
       # job 타임아웃을 통째로 먹었다(같은 날 learn·private-shop·lib 도 동일).
       # GitHub 러너 이미지에는 Chromium 이 필요한 라이브러리가 이미 들어 있어서
       # `--with-deps` 는 사실상 맨 컨테이너용이다. 그래서 시도는 하되 실패·지연에
-      # 관계없이 넘어간다 — 진짜로 라이브러리가 없으면 그 다음 테스트가 즉시,
+      # 관계없이 넘어간다. 진짜로 라이브러리가 없으면 그 다음 테스트가 즉시,
       # 그리고 알아볼 수 있게 실패한다. 무인 야간 스모크가 apt 사정에 인질로
       # 잡히는 것보다 그게 낫다.
       - name: Install Playwright OS deps (best effort)
@@ -56,8 +56,8 @@ jobs:
       # Suite targets live production https://*.txid.uk URLs only; no secrets,
       # no local servers required. Full suite re-enabled 2026-06-12 after the
       # refresh pass (stale 2026-03 specs updated to current site reality,
-      # macro.spec.ts removed — site consolidated, NXDOMAIN).
-      # map.spec.ts and portfolio.spec.ts removed 2026-08-21 — both sites retired.
+      # macro.spec.ts removed, site consolidated, NXDOMAIN).
+      # map.spec.ts and portfolio.spec.ts removed 2026-08-21, both sites retired.
       - name: Typecheck specs
         run: npm run typecheck
       - name: Run E2E tests
@@ -75,7 +75,7 @@ jobs:
       # ⚠ 2026-09-15: 호출기 자신이 조용했다. `-sf … || true` 는 401·403·429 를 전부
       #   삼켜서, "아무도 안 보는 실행은 호출해야 한다" 고 적어 둔 바로 그 경로가
       #   말없이 아무것도 안 하는 상태가 될 수 있었다. 이제 실패하면 ::error:: 로
-      #   남긴다 — 이 잡은 이미 failure() 조건이라 실행 결론은 그대로 실패고,
+      #   남긴다. 이 잡은 이미 failure() 조건이라 실행 결론은 그대로 실패고,
       #   check-gha-health 가 다음 아침에 잡는다.
       # ⚠시크릿을 run 스크립트에 직접 보간하지 않고 env 로 넘긴다.
       - name: Notify Telegram on failure
@@ -89,4 +89,4 @@ jobs:
           curl -sS --fail-with-body -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d chat_id="${TELEGRAM_CHAT_ID}" \
             --data-urlencode text="🔴 txid-e2e failed (from gha/${EVENT}): ${RUN_URL}" \
-            || echo "::error::텔레그램 호출 실패 — 이 실패는 사람에게 닿지 않았다"
+            || echo "::error::텔레그램 호출 실패, 이 실패는 사람에게 닿지 않았다"

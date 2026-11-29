@@ -8,7 +8,7 @@ const BASE = 'https://news.txid.uk';
 test.describe('news.txid.uk - Front Page', () => {
   test('site title is the page h1', async ({ page }) => {
     const res = await page.goto(`${BASE}/`);
-    // h1 은 sr-only 이고 하이드레이션이 다시 채운다 — 서버가 준 원문에 있어야 검색엔진이 읽는다.
+    // h1 은 sr-only 이고 하이드레이션이 다시 채운다. 서버가 준 원문에 있어야 검색엔진이 읽는다.
     expect(await res!.text()).toMatch(/<h1[^>]*>\s*TXID News/i);
     await expect(page.locator('main h1')).toHaveText(/TXID News/i);
   });

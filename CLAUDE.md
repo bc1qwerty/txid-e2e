@@ -13,7 +13,7 @@ End-to-end test suite for all txid.uk subdomains. Uses Playwright to verify func
 ## Key Files
 - `fixtures.ts` -- shared test/expect export every spec imports (suite hits production directly):
   - disables umami, aborts `api.txid.uk/vitals`
-  - stubs `api.txid.uk/auth/me` (logged-out answer) and fetches `txid-auth.js/.css` once per worker — a full run used to send ~330 requests to api.txid.uk, and three runs inside 15 minutes hit its global limit. Specs that test the login surface opt out with `test.use({ liveAuth: true })`
+  - stubs `api.txid.uk/auth/me` (logged-out answer) and fetches `txid-auth.js/.css` once per worker, a full run used to send ~330 requests to api.txid.uk, and three runs inside 15 minutes hit its global limit. Specs that test the login surface opt out with `test.use({ liveAuth: true })`
   - `page` fixture fails the test on any uncaught JS exception or 4xx/5xx script/stylesheet from a `*.txid.uk` host (`assetGuard: false` to opt out)
 - `locale-helpers.ts` -- `expectLocaleLanding`: no bounce to another locale, `<html lang>`, and enough native-script characters in the served body
 - `flaky-reporter.ts` -- warns when a test only passed on retry
@@ -41,10 +41,10 @@ End-to-end test suite for all txid.uk subdomains. Uses Playwright to verify func
 - Root `*.mjs` debug scripts were removed 2026-09-14 (stale 2026-04 one-offs targeting moved URLs; recover from git history if ever needed)
 
 ## Writing specs
-- Count assertions use a floor near the real value (~80%), with the real value in a comment — a floor at half lets half the page vanish.
+- Count assertions use a floor near the real value (~80%), with the real value in a comment, a floor at half lets half the page vanish.
 - Assert on something only the page's script can produce (a computed value, a state change), not on server-rendered markup alone.
 - For SEO-visible text and `lang`, assert on `response.text()`; hydration can repaint the DOM.
-- Skip only for a third party's outage, and only when the response proves it. No response at all from the browser means our CSP blocked it — that fails.
+- Skip only for a third party's outage, and only when the response proves it. No response at all from the browser means our CSP blocked it, that fails.
 
 ## Build & Run
 ```bash

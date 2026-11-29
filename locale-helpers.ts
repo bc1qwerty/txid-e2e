@@ -6,17 +6,17 @@ import { expect, type Page, type Request } from '@playwright/test';
  * 🔴 왜 있나: tools.txid.uk 가 언어를 `localStorage.getItem('lang') || 'en'` 으로 읽고
  *    페이지 로케일과 다르면 이동시켰다. 저장된 취향이 없으면 기본이 'en' 이라, /ko/ 로
  *    들어온 사람은 한국어를 한 글자도 보기 전에 /en/ 으로 튕겼다. ko·ja 페이지 전부가
- *    신규 방문자에게 닿지 않았는데 **전부 200 이었고 서빙된 HTML 의 lang 도 ko 였다** —
+ *    신규 방문자에게 닿지 않았는데 **전부 200 이었고 서빙된 HTML 의 lang 도 ko 였다**.
  *    응답만 읽는 검사는 통과시킨다. 돌려 봐야 잡힌다.
  * ⚠ 그래서 저장된 취향이 **없는** 상태여야 한다. Playwright 는 테스트마다 새 컨텍스트를
  *   주므로 그것만으로 「첫 방문」 조건이 선다.
  * 🔑 원래 txid-web 의 `check-locale-landing.mjs` 였다. 거기서는 **배포되지 않는 사본**을
- *    빌드해서 검사했다 — 2026-10-02 에 그 사본들을 지우면서 배포된 사이트를 보는
+ *    빌드해서 검사했다. 2026-10-02 에 그 사본들을 지우면서 배포된 사이트를 보는
  *    이쪽으로 옮겼다. 옮기자마자 apps·sim·id 의 햄버거 패널 라벨 둘이 ko·ja 에서
  *    영어로 남아 있던 것을 잡았다(archive 5e968fc 로 수리).
  */
 const SETTLE_MS = 2000;
-// 영어 판에도 언어 메뉴의 «한국어»·«日本語» 몇 글자는 있다 — 그보다는 충분히 크게 잡는다.
+// 영어 판에도 언어 메뉴의 «한국어»·«日本語» 몇 글자는 있다. 그보다는 충분히 크게 잡는다.
 const MIN_NATIVE_CHARS = 40;
 const SCRIPT_OF: Record<string, RegExp> = {
   ko: /[가-힣]/g,
@@ -45,7 +45,7 @@ export async function expectLocaleLanding(page: Page, base: string, route: strin
     // waitUntil 'commit': 튕긴 곳의 문서가 다 뜨기를 기다리지 않는다.
     await page
       .waitForURL((u) => u.pathname !== route, { timeout: SETTLE_MS, waitUntil: 'commit' })
-      .catch(() => { /* 구간 동안 그대로였다 — 정상 */ });
+      .catch(() => { /* 구간 동안 그대로였다. 정상 */ });
   } finally {
     page.off('request', onRequest);
   }

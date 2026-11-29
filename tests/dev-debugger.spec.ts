@@ -13,7 +13,7 @@ async function openDebugger(page: import('@playwright/test').Page, path = '/ko/t
   // Pin the gate to this page's own island. A bare `astro-island:not([ssr])` would match
   // whichever island hydrates first, so adding any second island to the page later would
   // silently disarm the wait.
-  // 섬 스크립트가 404 면 하이드레이션이 영영 안 끝난다 — 테스트 타임아웃(60초)까지 끌지 않는다.
+  // 섬 스크립트가 404 면 하이드레이션이 영영 안 끝난다. 테스트 타임아웃(60초)까지 끌지 않는다.
   await page.waitForSelector('astro-island[component-export="ScriptDebugger"]:not([ssr])', { timeout: 15_000 });
 }
 
@@ -66,7 +66,7 @@ test.describe('dev.txid.uk - Script Debugger', () => {
     expect(res?.status()).toBe(200);
   });
 
-  // 🔴 2026-11-14 까지 검색(Pagefind)이 전 페이지에서 뜨지 않았다 — 실패가 console.warn 뿐이라 아무도 몰랐다.
+  // 🔴 2026-11-14 까지 검색(Pagefind)이 전 페이지에서 뜨지 않았다. 실패가 console.warn 뿐이라 아무도 몰랐다.
   for (const lang of ['ko', 'en']) {
     test(`site search returns results (${lang})`, async ({ page }) => {
       await page.goto(`${BASE}/${lang}/`);
@@ -80,7 +80,7 @@ test.describe('dev.txid.uk - Script Debugger', () => {
   test('English page runs in English and treats false as the empty value', async ({ page }) => {
     await openDebugger(page, '/en/tools/script-debugger/');
     await expect(page.locator('h1')).toHaveText('Bitcoin Script Debugger');
-    // 비교 결과 거짓은 빈 값이라 OP_0 과 같다 — 이 디버거가 한동안 0x00 을 넣어 틀렸던 자리.
+    // 비교 결과 거짓은 빈 값이라 OP_0 과 같다. 이 디버거가 한동안 0x00 을 넣어 틀렸던 자리.
     await page.locator('textarea').fill('OP_1 OP_2 OP_EQUAL OP_0 OP_EQUAL');
     await page.getByRole('button', { name: 'Run' }).click();
     await expect(page.locator('.ok')).toContainText('Success');

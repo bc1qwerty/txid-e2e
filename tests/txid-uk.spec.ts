@@ -17,7 +17,7 @@ test.describe('txid.uk - Homepage', () => {
     await expect(heroSearch).toHaveAttribute('placeholder', /search/i);
   });
 
-  // 헤더의 로그인 단추는 api.txid.uk 의 SDK 가 그린다 — SDK 가 404 면 전 사이트에서 로그인이 사라진다.
+  // 헤더의 로그인 단추는 api.txid.uk 의 SDK 가 그린다. SDK 가 404 면 전 사이트에서 로그인이 사라진다.
   test.describe('login surface', () => {
     test.use({ liveAuth: true });
     test('header shows the login button drawn by the auth SDK', async ({ page }) => {
@@ -72,7 +72,7 @@ test.describe('txid.uk - Homepage', () => {
     const headers = response!.headers();
 
     // Check for security headers (Cloudflare may set these)
-    // report-only 만 남으면 아무것도 막지 않는다 — 강제 헤더여야 한다.
+    // report-only 만 남으면 아무것도 막지 않는다. 강제 헤더여야 한다.
     const hasCSP = !!headers['content-security-policy'];
     const hasHSTS = !!headers['strict-transport-security'];
 

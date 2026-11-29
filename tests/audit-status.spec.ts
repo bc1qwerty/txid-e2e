@@ -21,7 +21,7 @@ test("incidents page", async ({ page }) => {
   const res = await page.goto("https://status.txid.uk/incidents");
   expect(res?.status()).toBeLessThan(400);
   await expect(page.locator("h1").first()).toBeVisible();
-  // 본문이 비어도 h1 은 남는다 — 집계 칸과 타임라인 머리까지.
+  // 본문이 비어도 h1 은 남는다. 집계 칸과 타임라인 머리까지.
   await expect(page.locator("main .stats .stat")).not.toHaveCount(0);
   await expect(page.locator("main .section-head").first()).toBeVisible();
 });

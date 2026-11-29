@@ -31,7 +31,7 @@ test.describe('sweep regressions (2026-09)', () => {
     //
     // ⚠ 2026-09-07 에 폰트를 **셀프호스팅**으로 옮기면서(jsdelivr → /fonts/…) 이 시험이
     //   깨졌다. 사이트는 의도대로 개선됐는데 시험이 옛 구현(jsdelivr URL)을 못 박고
-    //   있었던 탓이다. **구현 방식이 아니라 결과를 본다** — 어디서 오든 링크가 있고
+    //   있었던 탓이다. **구현 방식이 아니라 결과를 본다**. 어디서 오든 링크가 있고
     //   200 이면 통과. 상대경로·절대경로 둘 다 받아들이고, 여러 개면 전부 확인한다.
     const origin = 'https://dev.txid.uk';
     const html = await (await request.get(`${origin}/en/`)).text();
@@ -45,7 +45,7 @@ test.describe('sweep regressions (2026-09)', () => {
 
   test('lokl.txid.uk unknown path returns a real 404 page (not empty body)', async ({ request }) => {
     // VPS Caddy handle_errors + lokl 918ceeb. Before: status 404 with a
-    // 0-byte body (blank screen). Status must stay 404 — no SPA soft-404.
+    // 0-byte body (blank screen). Status must stay 404, no SPA soft-404.
     const res = await request.get('https://lokl.txid.uk/zzq-e2e-regression', { maxRedirects: 0 });
     expect(res.status()).toBe(404);
     const body = await res.text();
@@ -61,7 +61,7 @@ test.describe('sweep regressions (2026-09)', () => {
 
     const sites = await (await request.get('https://status.txid.uk/api/sites')).json();
     const slugs = sites.map((s: { slug: string }) => s.slug);
-    // map.txid.uk 은 2026-09-23 에 되살아나 status 에 다시 등록됐다 — 목록에서 뺐다.
+    // map.txid.uk 은 2026-09-23 에 되살아나 status 에 다시 등록됐다. 목록에서 뺐다.
     for (const retired of ['unfog', 'chat', 'portfolio']) {
       expect(slugs).not.toContain(retired);
     }

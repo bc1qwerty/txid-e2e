@@ -38,12 +38,12 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
   });
 
   // 🔴 조회 패널이 `tx.vsize` 를 읽었는데 mempool.space 의 /api/tx/ 는 그 칸을 주지
-  //    않는다 — `weight` 를 준다. 그래서 모든 조회가 「undefined vB」와 「0 sat/vB」를
+  //    않는다. `weight` 를 준다. 그래서 모든 조회가 「undefined vB」와 「0 sat/vB」를
   //    찍었다. 페이지는 200 이고 요청도 성공했으며 받아온 숫자도 맞았다. **vsize 에서
-  //    파생되는 둘만 틀렸다** — 그래서 스모크로는 안 잡히고, 산술을 봐야 잡힌다.
+  //    파생되는 둘만 틀렸다**. 그래서 스모크로는 안 잡히고, 산술을 봐야 잡힌다.
   //    (2026-08-28 에 고쳤는데 **배포되지 않는 사본**에 고쳐서 라이브는 2026-10-02 까지
   //    그대로였다. 그래서 이 검사는 **배포된 사이트**에 대고 도는 여기 있어야 한다.)
-  // ⚠ 남의 uptime 을 탄다. mempool.space 가 답을 안 주면 **건너뛴다** — 거기서 떨어뜨리면
+  // ⚠ 남의 uptime 을 탄다. mempool.space 가 답을 안 주면 **건너뛴다**. 거기서 떨어뜨리면
   //   남의 장애가 우리 배포를 막는다(그 일이 실제로 사흘 있었다). 숫자가 어긋나는 것만
   //   실패다.
   test('조회 결과의 vsize·수수료율이 API 와 맞는가', async ({ page, request }) => {
@@ -87,7 +87,7 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
 
     const gaveUp = (await result.locator('.result-err').count()) > 0;
     // 🔴 응답이 **아예 없는** 경우는 건너뛰지 않는다. 방금 node 쪽에서는 같은 주소가 200 이었으므로,
-    //    브라우저만 못 받았다면 우리 CSP(connect-src)가 막은 것이다 — 그걸 «남의 장애» 로 넘기면
+    //    브라우저만 못 받았다면 우리 CSP(connect-src)가 막은 것이다. 그걸 «남의 장애» 로 넘기면
     //    우리 결함이 초록으로 숨는다.
     expect(gaveUp && apiStatus === null, '브라우저가 mempool.space 에 요청을 못 보냈다(CSP connect-src?)').toBe(false);
     const upstreamBad = apiStatus !== null && (apiStatus >= 400 || !/json/i.test(apiType));
@@ -98,7 +98,7 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
     expect(text).toContain(`${vsize} vB`);
     expect(text).toContain(`${rate} sat/vB`);
     expect(text).toContain(`${tx.fee.toLocaleString()} sat`);
-    // 출력 합계와 확인 상태 표시까지 — 파생값 셋만 보면 금액이 틀려도 통과한다.
+    // 출력 합계와 확인 상태 표시까지, 파생값 셋만 보면 금액이 틀려도 통과한다.
     const totalOut = tx.vout.reduce((acc: number, o: any) => acc + o.value, 0);
     expect(text).toContain(`${(totalOut / 1e8).toFixed(8)} BTC`);
     await expect(result.locator('.badge')).toHaveCount(1);
@@ -123,9 +123,9 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
     expect(panelCount).toBeGreaterThanOrEqual(1);
   });
 
-  // 🔑 로케일 착지 — 공통 단언은 ../locale-helpers.ts 에 있다(원래 txid-web 의
+  // 🔑 로케일 착지, 공통 단언은 ../locale-helpers.ts 에 있다(원래 txid-web 의
   //    check-locale-landing.mjs, 2026-10-02 에 배포된 사이트를 보는 이쪽으로 옮겼다).
-  // ⚠ 새 파일로 두면 **archive CI 가 집어가지 않는다** — 거기서는 `tests/<short>.spec.ts`
+  // ⚠ 새 파일로 두면 **archive CI 가 집어가지 않는다**. 거기서는 `tests/<short>.spec.ts`
   //   이름 규약으로만 스펙을 고른다. 그래서 각 사이트 파일 안에 둔다.
   for (const route of ['/ko/', '/ja/']) {
     test(`로케일 착지 ${route}`, async ({ page }) => {
@@ -135,7 +135,7 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
 
   // 🔴 디코더는 **네트워크와 같은 말**을 해야 한다. 예전에는 입력의 스크립트 종류를
   //    판별하지 못해 「Unknown」으로 남겼고, segwit 을 그대로 해시해서 **wtxid** 를
-  //    TXID 라고 내놨다 — 64자 hex 라 멀쩡해 보이지만 어느 탐색기에서도 안 찾아진다.
+  //    TXID 라고 내놨다. 64자 hex 라 멀쩡해 보이지만 어느 탐색기에서도 안 찾아진다.
   // ⚠ 일부러 **segwit** 트랜잭션을 고른다. witness 가 없으면 wtxid 와 txid 가 같아서,
   //   segwit 을 틀리게 다루는 디코더도 TXID 단언을 통과한다.
   // 🔑 원래 txid-web 의 check-tx-decode.mjs 였다(배포되지 않는 사본을 검사하고 있었다).
@@ -161,7 +161,7 @@ test.describe('tx.txid.uk - Transaction Tools', () => {
     const errs: string[] = [];
     page.on('pageerror', (e) => errs.push(e.message.slice(0, 100)));
     await page.goto(BASE);
-    // 페이지 스크립트가 죽으면 아래 대기가 테스트 타임아웃(60초)까지 간다 — 원인이 보이게 짧게.
+    // 페이지 스크립트가 죽으면 아래 대기가 테스트 타임아웃(60초)까지 간다. 원인이 보이게 짧게.
     await page.locator('#tab-decode').click({ timeout: 15_000 });
     await page.locator('#decode-tx').fill(hex);
     await page.locator('#btn-decode-only').click();

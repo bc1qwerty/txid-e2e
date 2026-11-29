@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
 
 // 야간 스모크에 빠져 있던 라이브 사이트들의 최소 가용성 체크(2026-09-13).
-// Request-level only: fast, no hydration flakes, and no tracker JS runs —
+// Request-level only: fast, no hydration flakes, and no tracker JS runs,
 // txt.txid.uk 의 no-tracking 선언과도 충돌하지 않는다.
 // NOTE: 블로그의 실주소는 blog.txid.uk 다 (txid.uk/blog/ 는 404).
 
@@ -10,7 +10,7 @@ const SITES: Array<[url: string, marker: string]> = [
   ['https://ghs.txid.uk/', 'id="ghs-topbar"'],
   ['https://dash.txid.uk/', 'Dashboard | txid.uk'],
   ['https://dash.txid.uk/', 'id="auth-gate"'],
-  // 마커 둘만 든 빈 껍데기도 통과했다 — 앱을 실제로 띄우는 스크립트와 본문 틀까지.
+  // 마커 둘만 든 빈 껍데기도 통과했다. 앱을 실제로 띄우는 스크립트와 본문 틀까지.
   ['https://dash.txid.uk/', 'src="/app.js"'],
   ['https://dash.txid.uk/', 'id="alert-list"'],
   ['https://ghs.txid.uk/', 'id="root"'],
@@ -19,7 +19,7 @@ const SITES: Array<[url: string, marker: string]> = [
   ['https://map.txid.uk/', 'id="viewer"'],
   ['https://txt.txid.uk/', 'text-only mirror'],
   ['https://txt.txid.uk/', '<h1>txt.txid.uk</h1>'],
-  // lib·shop 은 자기 리포에 e2e 가 있다 — 여기선 «떠 있고 제 얼굴인가» 만.
+  // lib·shop 은 자기 리포에 e2e 가 있다. 여기선 «떠 있고 제 얼굴인가» 만.
   ['https://lib.txid.uk/', 'lib.txid.uk</title>'],
   ['https://shop.txid.uk/login', '다오랩'],
   ['https://id.txid.uk/ko/login/', '<html lang="ko"'],
@@ -54,7 +54,7 @@ test.describe('fleet smoke - request-level availability', () => {
     expect((html.match(/<a /g) || []).length).toBeGreaterThanOrEqual(20);
   });
 
-  // map 의 실제 사고 모양은 «빈 키로 200» 이다 — 배포가 VWorld 키 자리표시를 못 바꾼 채 나간 경우.
+  // map 의 실제 사고 모양은 «빈 키로 200» 이다. 배포가 VWorld 키 자리표시를 못 바꾼 채 나간 경우.
   test('map.txid.uk app.js has its key stamped and /where answers', async ({ request }) => {
     const html = await (await request.get('https://map.txid.uk/')).text();
     const src = html.match(/assets\/app\.js\?v=[0-9a-f]+/)?.[0];

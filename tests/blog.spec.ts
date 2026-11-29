@@ -13,15 +13,15 @@ test.describe('blog.txid.uk', () => {
     const response = await page.goto(BASE + '/');
     expect(response!.status()).toBe(200);
     await expect(page).toHaveTitle(/blog\.txid\.uk/);
-    // 홈의 본체는 글 목록이다 — 틀만 서고 목록이 비면 여기서 걸린다.
+    // 홈의 본체는 글 목록이다. 틀만 서고 목록이 비면 여기서 걸린다.
     await expect(page.locator('main a[href^="/post/"]').first()).toBeVisible();
   });
 
   test('공용 헤더가 있고 언어 고르개는 없다', async ({ page }) => {
     await page.goto(BASE + '/');
-    // 로고 자리에 블로그 제목을 둔다(👤 2026-11-10) — 예전 «txid.uk / Blog» 의 logo-sub 는 없앴다.
+    // 로고 자리에 블로그 제목을 둔다(👤 2026-11-10), 예전 «txid.uk / Blog» 의 logo-sub 는 없앴다.
     await expect(page.locator('header .logo')).toHaveText('Toward Personal Liberation');
-    // 한국어 한 벌짜리 사이트다 — 고르개가 보이면 없는 번역을 약속하는 셈이다.
+    // 한국어 한 벌짜리 사이트다. 고르개가 보이면 없는 번역을 약속하는 셈이다.
     await expect(page.locator('.lang-dropdown')).toHaveCount(0);
     await expect(page.locator('#hamburger-panel .settings-lang-row')).toHaveCount(0);
   });
@@ -47,7 +47,7 @@ test.describe('blog.txid.uk', () => {
   test('카테고리 줄과 글 목록이 있고 글이 열린다', async ({ page }) => {
     await page.goto(BASE + '/');
     await expect(page.locator('header .cat-nav a')).not.toHaveCount(0);
-    // 홈은 log.txid.uk 처럼 카테고리 상자에 제목만 나열한다 — 모양이 아니라 «글로 가는 링크»를 고른다.
+    // 홈은 log.txid.uk 처럼 카테고리 상자에 제목만 나열한다. 모양이 아니라 «글로 가는 링크»를 고른다.
     const first = page.locator('main a[href^="/post/"]').first();
     await expect(first).toBeVisible();
     const href = await first.getAttribute('href');
@@ -62,7 +62,7 @@ test.describe('blog.txid.uk', () => {
   });
 
   // 공개 예정 글은 로그인한 사람만 본다(2026-11-10). 페이지는 정적 빌드라 dist 에 그대로 있고 막는 곳은
-  // apps/blog/functions/_middleware.js 하나다 — _routes.json 에서 경로가 빠지면 그대로 공개된다.
+  // apps/blog/functions/_middleware.js 하나다. _routes.json 에서 경로가 빠지면 그대로 공개된다.
   test('공개 예정은 비로그인에게 닫혀 있다', async ({ request }) => {
     const r = await request.get(BASE + '/upcoming/', { maxRedirects: 0 });
     expect(r.status()).toBe(401);
@@ -89,7 +89,7 @@ test.describe('blog.txid.uk', () => {
   });
 
   // 공개 글이 0편이면 사이트 전체가 noindex 이고 사이트맵이 없다(2026-10-10). 셋은 같은
-  // 글 수로 정해지므로 서로 어긋나면 안 된다 — 첫 글 뒤에 noindex 가 남는 것이 최악이다.
+  // 글 수로 정해지므로 서로 어긋나면 안 된다. 첫 글 뒤에 noindex 가 남는 것이 최악이다.
   test('robots.txt·사이트맵·robots 메타가 서로 맞는다', async ({ request, page }) => {
     const robots = await (await request.get(BASE + '/robots.txt')).text();
     expect(robots).toContain('Allow: /');

@@ -69,9 +69,9 @@ test.describe('sim.txid.uk - Bitcoin Simulator', () => {
     });
   }
 
-  // 🔑 로케일 착지 — 공통 단언은 ../locale-helpers.ts 에 있다(원래 txid-web 의
+  // 🔑 로케일 착지, 공통 단언은 ../locale-helpers.ts 에 있다(원래 txid-web 의
   //    check-locale-landing.mjs, 2026-10-02 에 배포된 사이트를 보는 이쪽으로 옮겼다).
-  // ⚠ 새 파일로 두면 **archive CI 가 집어가지 않는다** — 거기서는 `tests/<short>.spec.ts`
+  // ⚠ 새 파일로 두면 **archive CI 가 집어가지 않는다**. 거기서는 `tests/<short>.spec.ts`
   //   이름 규약으로만 스펙을 고른다. 그래서 각 사이트 파일 안에 둔다.
   for (const route of ['/ko/', '/ja/']) {
     test(`로케일 착지 ${route}`, async ({ page }) => {
@@ -84,7 +84,7 @@ test.describe('sim.txid.uk - Bitcoin Simulator', () => {
   // 🔑 원래 txid-web 의 check-mining-difficulty.mjs 였다. 2026-10-02 에는 배포된
   //    채굴 화면에 `mine-target` 자체가 없어 절반만 옮겼는데, 10-03 에 시뮬레이터
   //    재작성본이 배포되면서(archive a1bf871) 타깃 표시가 생겨 되살린다.
-  // ⚠ 상한을 박아 두지 않는다. 슬라이더가 말하는 min/max 를 쓴다 — 숫자를 적어 두면
+  // ⚠ 상한을 박아 두지 않는다. 슬라이더가 말하는 min/max 를 쓴다. 숫자를 적어 두면
   //   범위가 바뀔 때마다 검사가 거짓으로 빨개진다(실제로 5 였다가 6 이 됐다).
   test('채굴 슬라이더가 라벨대로의 난이도를 주는가', async ({ page }) => {
     const errs: string[] = [];
@@ -108,7 +108,7 @@ test.describe('sim.txid.uk - Bitcoin Simulator', () => {
         .poll(async () => (await page.locator('#mine-diff-val').innerText()).trim(), { timeout: 5_000 })
         .toBe(String(n));
       // 🔑 표기만 보면 반쪽이다. **타깃이 실제로 그만큼의 선행 0 을 갖는지**가 라벨의 약속이다.
-      // 타깃은 채굴 워커의 header-hash 답으로 채워진다 — 라벨(동기)보다 늦으니 그 답까지 기다린다(즉시 읽으면 1/12 로 옛 값·「—」).
+      // 타깃은 채굴 워커의 header-hash 답으로 채워진다. 라벨(동기)보다 늦으니 그 답까지 기다린다(즉시 읽으면 1/12 로 옛 값·「-」).
       let target = '';
       await expect
         .poll(async () => {
