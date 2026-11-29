@@ -251,7 +251,7 @@ test.describe('my.txid.uk (apps/my)', () => {
   test('이력: 공개분에 실린 줄만 보이고, 본인 전용 줄과 증빙·메모는 나가지 않는다', async ({ page, request }) => {
     const pub = await (await request.get(API + '/public')).json();
     const allow: Record<string, string[]> = { certs: ['name', 'issuer', 'date', 'expires', 'field', 'main', 'kind'], education: ['school', 'major', 'degree', 'start', 'end'],
-      training: ['name', 'org', 'from', 'to', 'hours', 'planned'], career: ['org', 'from', 'to', 'title', 'work'],
+      training: ['name', 'org', 'from', 'to', 'hours', 'planned', 'minor'], career: ['org', 'from', 'to', 'title', 'work'],
       grades: ['name', 'level', 'issuer', 'date'], awards: ['name', 'issuer', 'date'], tests: ['name', 'score', 'best', 'date', 'expires', 'issuer'],
       military: ['name', 'from', 'to'], activities: ['name', 'from', 'to'], volunteer: ['name', 'org', 'from', 'to'] };
     const common = ['detail', 'history']; // 눌러서 펼치는 설명·지난 기록 표
@@ -269,7 +269,7 @@ test.describe('my.txid.uk (apps/my)', () => {
       await expect(rest.locator('li')).toHaveCount(restCerts.length);
     } else await expect(rest).toHaveCount(0);
     // 오래된 교육은 «이전 교육» 으로 접혀 있고, 펼치면 나머지가 다 나온다(2026-11-28).
-    const done = (pub.profile.training ?? []).filter((r: Row) => !r.planned).length;
+    const done = (pub.profile.training ?? []).filter((r: Row) => !r.planned && !r.minor).length; // 덜 중요한 교육(minor)은 «그 밖의 교육» 에 따로
     const old = page.locator('#careerView .cv-old');
     if (await old.count()) {
       const open = await page.locator('#careerView .cv-yr:visible li').count();
