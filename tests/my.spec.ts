@@ -54,6 +54,20 @@ test.describe('my.txid.uk (apps/my)', () => {
     await expect(page.locator('.st-table tbody tr').first()).toBeVisible();
   });
 
+  test('개요의 신발 칸에서 장비 탭(#gear)으로 간다: 시계·조끼와 신발 전부', async ({ page, request }) => {
+    await page.goto(BASE + '/@seowondeuk/#fit');
+    await page.locator('.o-gear a.o-more').click();
+    await expect(page).toHaveURL(/#gear$/);
+    await expect(page.locator('#tabGear')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#chips')).toBeHidden(); // 종류 필터는 장비와 무관하다
+    const pub: Row = await (await request.get(API + '/public')).json();
+    await expect(page.locator('#gearView .g-list li')).toHaveCount(pub.kit.length + pub.gear.length);
+    expect(pub.kit.length).toBeGreaterThan(0);
+    for (const g of pub.kit) expect(Object.keys(g).filter((k) => !['type', 'name', 'from', 'to', 'uses', 'n', 'km', 'sec', 'last'].includes(k)), g.name).toEqual([]);
+    await page.locator('#tabStats').click();
+    await expect(page.locator('#chips')).toBeVisible();
+  });
+
   test('기록 탭(#feed)에 활동 목록만 뜬다', async ({ page }) => {
     await page.goto(BASE + '/@seowondeuk/#feed');
     await expect(page.locator('#feed .card').first()).toBeVisible();
