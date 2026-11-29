@@ -34,7 +34,7 @@ End-to-end test suite for all txid.uk subdomains. Uses Playwright to verify func
   - `fleet-smoke.spec.ts` -- request-level availability for ghs, dash, txt, blog, map
   - `blog.spec.ts` -- blog.txid.uk (tistory mirror)
   - `lokl.spec.ts` -- lokl.txid.uk notes app (autosave)
-  - `social.spec.ts` -- social.txid.uk running feed (public summary vs owner-only `/api/private`)
+  - `my.spec.ts` -- my.txid.uk (formerly social.txid.uk) running feed (public summary vs owner-only `/api/private`)
   - `helpers-selftest.spec.ts` -- proves `locale-helpers` catches bounces and wrong-language bodies (fake pages, no network)
 - `playwright.config.ts` -- Playwright configuration
 - `run-tests.sh` -- Test runner script

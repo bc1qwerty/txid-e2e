@@ -4,16 +4,16 @@ import type { Page } from '@playwright/test';
 // 공개 데이터의 줄 하나: 시험이 읽는 칸만 느슨하게.
 type Row = Record<string, any>;
 
-// 2026-11-28: 주소가 my.txid.uk 로 바뀌었다(옛 social.txid.uk, 이름도 「발자국」→「my」). 파일 이름은 배포 규약(tests/<앱 이름>.spec.ts)이라 그대로.
+// 2026-11-28: 주소가 my.txid.uk 로 바뀌었다(옛 social.txid.uk, 이름도 「발자국」→「my」). 2026-11-29: 소스 폴더·CF 프로젝트도 apps/my·my-txid-uk 로 바꾸면서 이 파일도 my.spec.ts 가 됐다(옛 social.spec.ts).
 //   SOCIAL_BASE 는 주소를 옮기는 동안 옛 주소로 시험하려고 둔다.
 const BASE = process.env.SOCIAL_BASE || 'https://my.txid.uk';
 const API = BASE + '/api/u/seowondeuk';
 
-// 2026-11-22 신설(archive apps/social). 운동 기록 - 이름별 페이지 /@<NIP-05 이름>. 누구나 보는 요약(/api/u/<이름>/public)과
+// 2026-11-22 신설(archive apps/my, 옛 apps/social). 운동 기록 - 이름별 페이지 /@<NIP-05 이름>. 누구나 보는 요약(/api/u/<이름>/public)과
 // 주인 계정만 보는 상세(/api/u/<이름>/private, Pages Function 이 api.txid.uk/auth/me 의 계정 번호로 판정)가 따로다.
-// 🔑 이 파일이 있어야 archive 배포 워크플로가 social 을 배포한다(tests/<short>.spec.ts 규약).
+// 🔑 이 파일이 있어야 archive 배포 워크플로가 my 를 배포한다(tests/<short>.spec.ts 규약).
 // 기록 수는 GPX 를 올릴 때마다 바뀌므로 개수는 단언하지 않는다.
-test.describe('my.txid.uk (apps/social)', () => {
+test.describe('my.txid.uk (apps/my)', () => {
   test('첫 주소는 (로그인 안 했으면) 메인 이름 페이지로 간다, 옛 이름 주소는 넘긴다', async ({ page, request }) => {
     await page.goto(BASE + '/');
     await expect(page).toHaveURL(/\/@seowondeuk\/$/);
