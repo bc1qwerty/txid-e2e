@@ -33,7 +33,7 @@ test.describe('my.txid.uk (apps/my)', () => {
   test('운동 갈래(#fit)의 첫 화면은 개요(이번 주·달 요약, 마일리지 그래프, 대회 기록)', async ({ page }) => {
     const response = await page.goto(BASE + '/@seowondeuk/#fit');
     expect(response!.status()).toBe(200);
-    await expect(page).toHaveTitle(/· my$/);
+    await expect(page).toHaveTitle(/MY - 내 프로필$/);
     // 요약 칸·그래프·대회 기록은 스크립트가 /api/public 으로 그린다.
     await expect(page.locator('#overviewView > .o-tiles > .o-tile')).toHaveCount(2); // 이번 주·이번 달
     await expect(page.locator('#overviewView .o-z2 .o-tile')).toHaveCount(2); // 존2 비율: 이번 주·이번 달
@@ -90,7 +90,7 @@ test.describe('my.txid.uk (apps/my)', () => {
 
   test('공용 헤더가 있고 언어 고르개는 없다', async ({ page }) => {
     await page.goto(BASE + '/@seowondeuk/');
-    await expect(page.locator('header .logo')).toContainText('my');
+    await expect(page.locator('header .logo')).toContainText('MY');
     await expect(page.locator('.lang-dropdown')).toHaveCount(0);
   });
 
@@ -326,7 +326,7 @@ test.describe('my.txid.uk (apps/my)', () => {
 
   test('링크 미리보기 정보(og)는 바뀌지 않는 값만 싣고, 프로필 사진 주소가 그림을 준다', async ({ page, request }) => {
     await page.goto(BASE + '/@seowondeuk/');
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', '@seowondeuk · my');
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'MY - 내 프로필');
     // 숫자(횟수·거리 등)를 넣으면 데이터와 어긋난다 - 설명은 고정 문구.
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', '프로필 · 운동 · 이력');
     const image = await page.locator('meta[property="og:image"]').getAttribute('content');
