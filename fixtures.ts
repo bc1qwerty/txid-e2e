@@ -101,7 +101,8 @@ export const test = base.extend<Options>({
     await context.route('https://api.txid.uk/vitals', (r) => r.abort());
     if (!liveAuth) {
       await context.route('https://api.txid.uk/auth/me', fakeAuthMe);
-      await context.route(/^https:\/\/api\.txid\.uk\/txid-auth\.(js|css)(\?.*)?$/, serveSdkOnce);
+      // Sites load the widget from a versioned address (/sdk/<version>/…) with an integrity hash, so the real bytes are served.
+      await context.route(/^https:\/\/api\.txid\.uk\/(?:sdk\/[0-9a-f]{12}\/)?txid-auth\.(js|css)(\?.*)?$/, serveSdkOnce);
     }
     await use(context);
   },
