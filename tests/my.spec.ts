@@ -14,12 +14,24 @@ const API = BASE + '/api/u/seowondeuk';
 // 🔑 이 파일이 있어야 archive 배포 워크플로가 my 를 배포한다(tests/<short>.spec.ts 규약).
 // 기록 수는 GPX 를 올릴 때마다 바뀌므로 개수는 단언하지 않는다.
 test.describe('my.txid.uk (apps/my)', () => {
-  test('첫 주소는 (로그인 안 했으면) 메인 이름 페이지로 간다, 옛 이름 주소는 넘긴다', async ({ page, request }) => {
+  test('첫 주소는 메인 페이지다(개설비·이름 안내, 이름 구매 링크), 옛 이름 주소는 넘긴다', async ({ page, request }) => {
     await page.goto(BASE + '/');
-    await expect(page).toHaveURL(/\/@seowondeuk\/$/);
+    await expect(page).toHaveURL(BASE + '/');
+    await expect(page.getByRole('heading', { name: '페이지 열기' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '이름 구매하기' })).toHaveAttribute('href', 'https://id.txid.uk');
+    // 로그인 안 한 방문자에게는 로그인 단추가 뜬다(scripts/home.js).
+    await expect(page.locator('#homeAct').getByRole('button', { name: '로그인' })).toBeVisible({ timeout: 15_000 });
     const old = await request.get(BASE + '/@bc1qwerty/', { maxRedirects: 0 });
     expect(old.status()).toBe(301);
     expect(old.headers()['location']).toContain('/@seowondeuk/');
+  });
+
+  test('만든 사람이 없는 주소는 껍데기 페이지가 «없는 페이지» 라고 알린다, 끝 슬래시 없는 주소는 붙여 넘긴다', async ({ page, request }) => {
+    const bare = await request.get(BASE + '/@u.zzzzzzzz', { maxRedirects: 0 });
+    expect(bare.status()).toBe(301);
+    expect(bare.headers()['location']).toBe('/@u.zzzzzzzz/');
+    await page.goto(BASE + '/@u.zzzzzzzz/');
+    await expect(page.locator('#pg')).toContainText('없는 페이지입니다', { timeout: 15_000 });
   });
 
   test('키 주소(/@<라이트닝 키>)는 그 계정의 이름 주소로, 모르는 키는 404', async ({ request }) => {
