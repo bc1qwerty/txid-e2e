@@ -19,8 +19,8 @@ test.describe('my.txid.uk (apps/my)', () => {
     await expect(page).toHaveURL(BASE + '/');
     await expect(page.getByRole('heading', { name: '페이지 열기' })).toBeVisible();
     await expect(page.getByRole('link', { name: '이름 구매하기' })).toHaveAttribute('href', 'https://id.txid.uk');
-    // 로그인 안 한 방문자에게는 로그인 단추가 뜬다(scripts/home.js).
-    await expect(page.locator('#homeAct').getByRole('button', { name: '로그인' })).toBeVisible({ timeout: 15_000 });
+    // 개설 단추는 로그인하지 않아도 «페이지 열기» 칸에 있다(누르면 로그인부터, scripts/home.js).
+    await expect(page.getByRole('button', { name: '페이지 개설하기' })).toBeVisible();
     const old = await request.get(BASE + '/@bc1qwerty/', { maxRedirects: 0 });
     expect(old.status()).toBe(301);
     expect(old.headers()['location']).toContain('/@seowondeuk/');
