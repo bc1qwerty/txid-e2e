@@ -47,9 +47,9 @@ test.describe('txid.uk - Homepage', () => {
 
   test('theme toggle works', async ({ page }) => {
     await page.goto(BASE);
-    // #theme-btn is the visible desktop toggle; #hamburger-theme-btn is hidden
-    // inside the mobile settings menu and must not be matched.
-    const themeToggle = page.locator('#theme-btn');
+    // The theme toggle lives in the settings panel (the gear right of the login button) since 2026-12-03.
+    await page.locator('#hamburger-btn').click();
+    const themeToggle = page.locator('#hamburger-theme-btn');
     const html = page.locator('html');
 
     const initialTheme = await html.getAttribute('data-theme');
@@ -61,8 +61,8 @@ test.describe('txid.uk - Homepage', () => {
   test('language switch works', async ({ page }) => {
     await page.goto(BASE);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await page.locator('#lang-btn').click();
-    await page.locator('#lang-menu button[data-lang="ko"]').click();
+    await page.locator('#hamburger-btn').click();
+    await page.locator('#hamburger-panel .settings-lang-btn[data-lang="ko"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   });
 

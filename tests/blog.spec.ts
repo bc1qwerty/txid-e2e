@@ -29,7 +29,9 @@ test.describe('blog.txid.uk', () => {
   test('테마 토글이 실제로 테마를 바꾼다', async ({ page }) => {
     await page.goto(BASE + '/');
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    await page.click('#theme-btn');
+    // 테마 전환은 헤더의 설정(톱니) 안에 있다(2026-12-03 함대 헤더 통일).
+    await page.click('#hamburger-btn');
+    await page.click('#hamburger-theme-btn');
     await expect
       .poll(() => page.evaluate(() => document.documentElement.getAttribute('data-theme')))
       .not.toBe(before);
