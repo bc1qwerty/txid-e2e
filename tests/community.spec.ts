@@ -15,7 +15,8 @@ test.describe('community.txid.uk - Community Board (Lightning paywall)', () => {
     const nav = page.locator('nav[aria-label="Main navigation"]');
     await expect(nav).toBeVisible();
     await expect(nav.locator('a[href="/board/free/"]')).toBeVisible();
-    await expect(page.locator('button[aria-label="Toggle theme"]')).toBeVisible();
+    // The theme toggle is inside the settings gear (right of the login button) since 2026-12-03.
+    await expect(page.locator('button[aria-label="Settings"]')).toBeVisible();
   });
 
   test('board list loads and renders post items', async ({ page }) => {
@@ -99,7 +100,11 @@ test.describe('community.txid.uk - Community Board (Lightning paywall)', () => {
   test('theme toggle switches between dark and light', async ({ page }) => {
     await page.goto(`${BASE}/`);
     const toggle = page.locator('button[aria-label="Toggle theme"]');
-    await expect(toggle).toBeVisible();
+    // A click before hydration does nothing, so press the gear until its menu is there.
+    await expect(async () => {
+      if (!(await toggle.isVisible())) await page.locator('button[aria-label="Settings"]').click();
+      await expect(toggle).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
 
     const before = (await page.locator('html').getAttribute('class')) || '';
     const wasDark = /\bdark\b/.test(before);
