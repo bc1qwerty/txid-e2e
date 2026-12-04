@@ -354,25 +354,28 @@ test.describe('my.txid.uk (apps/my)', () => {
     else await expect(page.locator('#pInitial')).toBeVisible();
   });
 
-  // ── 2026-11-28: 응원·댓글·방명록(소셜 1단계). 쓰기 규칙은 사이트 리포의 단위 시험(functions/lib/social.test.mjs)이 본다.
-  test('응원·댓글·방명록: 읽기는 누구나, 쓰기는 로그인 없이는 안 되고 계정 번호는 나가지 않는다', async ({ page, request }) => {
+  // ── 2026-11-28: 응원·댓글·한마디(소셜 1단계, 방명록은 12-04 한마디로 바뀜). 쓰기 규칙은 사이트 리포의 단위 시험(functions/lib/social.test.mjs)이 본다.
+  test('응원·댓글·한마디: 읽기는 누구나, 쓰기는 로그인 없이는 안 되고 계정 번호는 나가지 않는다', async ({ page, request }) => {
     const r = await request.get(API + '/social');
     expect(r.status()).toBe(200);
     expect(r.headers()['cache-control']).toContain('no-store');
     const doc = await r.json();
-    for (const k of ['cheers', 'mine', 'comments', 'guestbook', 'limits']) expect(doc[k], k).toBeDefined();
+    for (const k of ['cheers', 'mine', 'comments', 'notes', 'limits']) expect(doc[k], k).toBeDefined();
     expect(doc.me).toBeNull();
+    expect(doc.guestbook).toBeUndefined();
     expect(JSON.stringify(doc)).not.toMatch(/"uid"|"rate"/);
     // 로그인 없이 쓰기: 이 사이트에서 보낸 것이어도 401, 다른 곳에서 보낸 것은 403.
-    const post = (origin: string) => request.post(API + '/social', { headers: { origin, 'content-type': 'application/json' }, data: { op: 'guest', text: 'e2e' } });
+    const post = (origin: string) => request.post(API + '/social', { headers: { origin, 'content-type': 'application/json' }, data: { op: 'note', text: 'e2e' } });
     expect((await post(BASE)).status()).toBe(401);
     expect((await post('https://evil.example')).status()).toBe(403);
     expect((await request.get(API + '/social')).status()).toBe(200);
-    // 화면: 방명록 칸과 로그인 안내, 기록 상세의 응원 단추.
+    // 화면: 한마디는 남에게 쓰는 칸이 없고(글이 없으면 칸째 숨는다), 방명록은 없다. 기록 상세의 응원 단추.
     await page.goto(BASE + '/@seowondeuk/');
-    await expect(page.locator('#hGuest')).toContainText('방명록');
-    await expect(page.locator('#hGuest .so-hint')).toBeVisible();
-    await expect(page.locator('#hGuest .so-form')).toHaveCount(0);
+    await expect(page.locator('#hNotes')).toHaveCount(1);
+    await expect(page.locator('#hNotes .so-form')).toHaveCount(0);
+    await expect(page.locator('#hGuest')).toHaveCount(0);
+    if (doc.notes.length) await expect(page.locator('#hNotes')).toContainText('한마디');
+    else await expect(page.locator('#hNotes')).toBeHidden();
     await page.locator('#profileView .h-row').first().click();
     await expect(page.locator('#dSocial .so-cheer')).toBeVisible();
     await page.locator('#dSocial .so-cheer').click();
