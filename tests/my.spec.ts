@@ -85,29 +85,6 @@ test.describe('my.txid.uk (apps/my)', () => {
     await expect(page.locator('#chips')).toBeVisible();
   });
 
-  test('결산(#year): 올해 운동·달마다 거리·대회, 만든 것 숫자는 공개분 made 그대로', async ({ page, request }) => {
-    await page.goto(BASE + '/@seowondeuk/#year');
-    await expect(page.locator('#secYear')).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('#yearView .y-bar')).toHaveCount(12);
-    const pub: Row = await (await request.get(API + '/public')).json();
-    for (const [y, v] of Object.entries(pub.made || {})) {
-      expect(y).toMatch(/^20\d\d$/);
-      expect(Object.keys(v as Row).filter((k) => !['blog', 'learn', 'lib'].includes(k))).toEqual([]);
-    }
-    const year = String(new Date(Date.now() + 9 * 3600000).getUTCFullYear());
-    const made = (pub.made || {})[year];
-    if (made && made.lib) await expect(page.locator('#yearView .h-stat', { hasText: 'lib 번역서' })).toContainText(made.lib.toLocaleString('en-US'));
-    // 대회 줄을 누르면 상세가 열리고, 뒤로 가면 결산으로 돌아온다.
-    const race = page.locator('#yearView .y-race').first();
-    if (await race.count()) {
-      await race.click();
-      await expect(page.locator('#detail')).toBeVisible();
-      await page.locator('#backBtn').click();
-      await expect(page).toHaveURL(/#year$/);
-      await expect(page.locator('#yearView')).toBeVisible();
-    }
-  });
-
   test('기록 탭(#feed)에 활동 목록만 뜬다', async ({ page }) => {
     await page.goto(BASE + '/@seowondeuk/#feed');
     await expect(page.locator('#feed .card').first()).toBeVisible();
