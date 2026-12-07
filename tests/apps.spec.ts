@@ -118,6 +118,11 @@ test.describe('apps.txid.uk - App Directory', () => {
       const href = (await page.text()).match(/<a href="(https?:\/\/[^"]+)" class="btn visit-btn"/)?.[1];
       if (!href) { continue; }   // 목적지가 없는 항목(비공개 리포 등)은 버튼을 안 그린다
       checked += 1;
+      // Tailnet-only services (category "tailnet") 302 to *.ts.net, which CI cannot reach.
+      //   Check the hop into the tailnet instead of the destination.
+      const first = await request.get(href, { maxRedirects: 0 }).catch(() => null);
+      const loc = first?.headers()['location'] ?? '';
+      if (first && first.status() >= 300 && first.status() < 400 && /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net(:\d+)?\//.test(loc)) continue;
       const res = await request.get(href, { maxRedirects: 5 }).catch(() => null);
       if (!res) { bad.push(`연결 실패 ${href}`); continue; }
       if (res.status() >= 400) { bad.push(`${res.status()} ${href}`); }
