@@ -323,16 +323,15 @@ test.describe('my.txid.uk (apps/my)', () => {
     await ctx.close();
   });
 
-  test('본인 전용 화면(/career·/api/jobs)은 로그인 없이는 내용을 주지 않고, 갈래 줄에도 보이지 않는다', async ({ page, request }) => {
-    const career = await request.get(BASE + '/career');
-    expect(career.status()).toBe(401);
-    expect(career.headers()['cache-control']).toContain('no-store');
-    const body = await career.text();
-    expect(body).toContain('로그인이 필요합니다');
-    expect(body).not.toContain('jw-snapshot'); // 본문(전수조사 화면)의 표식
-    const jobs = await request.get(BASE + '/api/jobs');
-    expect(jobs.status()).toBe(401);
-    expect(await jobs.text()).not.toContain('"jobs"');
+  test('일자리 화면(/career)은 analysis.txid.uk 로 옮겼다(12-07): 주소는 그쪽으로 보내고, 옛 자료 API 는 없다', async ({ page, request }) => {
+    const career = await request.get(BASE + '/career', { maxRedirects: 0 });
+    expect(career.status()).toBe(301);
+    expect(career.headers()['location']).toBe('https://analysis.txid.uk/career');
+    for (const p of ['/api/jobs', '/api/stars', '/api/rank', '/api/bell']) {
+      const r = await request.get(BASE + p);
+      expect(r.status(), p).toBe(404);
+      expect(await r.text(), p).not.toContain('"jobs"');
+    }
     await page.goto(BASE + '/@seowondeuk/');
     await expect(page.locator('#profileView .h-card').first()).toBeVisible();
     await expect(page.locator('#secJobs')).toBeHidden();
