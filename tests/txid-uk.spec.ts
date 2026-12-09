@@ -1,6 +1,7 @@
 import { test, expect } from '../fixtures';
 
-const BASE = 'https://txid.uk';
+// The bitcoin explorer moved to www.txid.uk on 2026-12-09; txid.uk is the front page (tested at the end of this file).
+const BASE = 'https://www.txid.uk';
 
 test.describe('txid.uk - Homepage', () => {
   test('homepage loads with correct title', async ({ page }) => {
@@ -39,7 +40,7 @@ test.describe('txid.uk - Homepage', () => {
 
   test('footer and canonical are present', async ({ page }) => {
     const res = await page.goto(BASE);
-    expect(await res!.text()).toMatch(/<link[^>]*rel="canonical"[^>]*href="https:\/\/txid\.uk\/"/);
+    expect(await res!.text()).toMatch(/<link[^>]*rel="canonical"[^>]*href="https:\/\/www\.txid\.uk\/"/);
     const footer = page.locator('footer').first();
     await expect(footer).toBeVisible();
     expect(await footer.locator('a[href]').count()).toBeGreaterThanOrEqual(3);
@@ -78,5 +79,22 @@ test.describe('txid.uk - Homepage', () => {
 
     expect(hasHSTS, 'HSTS').toBeTruthy();
     expect(hasCSP, 'CSP').toBeTruthy();
+  });
+});
+
+test.describe('txid.uk - front page', () => {
+  test('banners for REAL and WEATHER', async ({ page }) => {
+    await page.goto('https://txid.uk/');
+    await expect(page).toHaveTitle(/TXID/);
+    await expect(page.locator('a.feature[href="https://real.txid.uk/"]')).toBeVisible();
+    await expect(page.locator('a.feature[href="https://weather.txid.uk/"]')).toBeVisible();
+  });
+  test('keeps Matrix, nostr and lightning addresses, and sends explorer pages to www', async ({ request }) => {
+    expect((await (await request.get('https://txid.uk/.well-known/matrix/server')).json())['m.server']).toBe('matrix.txid.uk:443');
+    expect((await request.get('https://txid.uk/.well-known/nostr.json?name=tip')).status()).toBe(200);
+    expect((await (await request.get('https://txid.uk/.well-known/lnurlp/tip')).json()).tag).toBe('payRequest');
+    const r = await request.get('https://txid.uk/halving', { maxRedirects: 0 });
+    expect(r.status()).toBe(301);
+    expect(r.headers()['location']).toBe('https://www.txid.uk/halving');
   });
 });
