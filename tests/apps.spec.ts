@@ -32,7 +32,8 @@ test.describe('apps.txid.uk - App Directory', () => {
     const sections = page.locator('section.category-section');
     expect(await sections.count()).toBeGreaterThanOrEqual(4);
 
-    for (const category of ['platform', 'bot', 'app', 'dev']) {
+    // Grouped by what a visitor comes for since 2026-12-10 (bitcoin is one of them).
+    for (const category of ['life', 'safety', 'read', 'bitcoin', 'bot', 'app', 'dev']) {
       const section = page.locator(`#app-grid-${category}`);
       await expect(section.locator('h2')).toBeVisible();
 
