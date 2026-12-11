@@ -5,12 +5,13 @@ import { test, expect } from '../fixtures';
 // Request-level where possible: fast, no hydration flakes.
 
 test.describe('sweep regressions (2026-09)', () => {
-  test('www.txid.uk 301s to apex preserving path+query', async ({ request }) => {
-    // Pages Function _middleware (txid-web 537a873). Before: www served
-    // duplicate content with 200 (Rulesets-less token couldn't add a redirect).
-    const res = await request.get('https://www.txid.uk/mining?x=1', { maxRedirects: 0 });
+  test('txid.uk sends old explorer paths to www.txid.uk preserving path+query', async ({ request }) => {
+    // The explorer's address is www.txid.uk since 2026-12-09 (txid.uk is the front page). Before that this test
+    // guarded the opposite hop (www -> apex, 2026-09-01); www now serves the explorer itself.
+    const res = await request.get('https://txid.uk/mining?x=1', { maxRedirects: 0 });
     expect(res.status()).toBe(301);
-    expect(res.headers()['location']).toBe('https://txid.uk/mining?x=1');
+    expect(res.headers()['location']).toBe('https://www.txid.uk/mining?x=1');
+    expect((await request.get('https://www.txid.uk/mining?x=1', { maxRedirects: 0 })).status()).toBe(200);
   });
 
   test('tx.txid.uk has no ghost learn-links.js and links to /articles/', async ({ request }) => {
