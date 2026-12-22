@@ -277,15 +277,19 @@ test.describe('my.txid.uk (apps/my)', () => {
     await page.goto(BASE + '/@seowondeuk/#career');
     const badges = pub.profile.badges ?? [];
     await expect(page.locator('#careerView .cv-cert')).toHaveCount(mainCerts.length + badges.length + (pub.profile.grades ?? []).length + (pub.profile.tests ?? []).length); // 주요 자격증·수료 배지·등급·어학 카드
-    // 수료 배지(2026-12-22): 접힌 카드, 펼치면 발급처 확인 주소로 가는 «증명 보기»(https 만, 새 창).
+    // 수료 배지(2026-12-22): 그림만 늘어놓고, 누르면 창(dialog)에 발급처 확인 주소로 가는 «증명 보기»(https 만, 새 창). Esc 로 닫힌다.
     if (badges.length) {
-      await expect(page.locator('#careerView details.cv-badge')).toHaveCount(badges.length);
-      const cred = page.locator('#careerView details.cv-badge a.cv-cred').first();
-      await expect(cred).toBeHidden();
-      await page.locator('#careerView details.cv-badge > summary').first().click();
+      await expect(page.locator('#careerView button.cv-badge')).toHaveCount(badges.length);
+      await expect(page.locator('#careerView a.cv-cred')).toHaveCount(0);
+      await page.locator('#careerView button.cv-badge').first().click();
+      const dlg = page.locator('dialog.cv-badge-dlg');
+      await expect(dlg).toBeVisible();
+      const cred = dlg.locator('a.cv-cred');
       await expect(cred).toBeVisible();
       expect(await cred.getAttribute('href')).toMatch(/^https:\/\//);
       expect(await cred.getAttribute('rel')).toBe('noopener');
+      await page.keyboard.press('Escape');
+      await expect(dlg).toBeHidden();
     }
     // 나머지 자격(main:false)은 눌러서 펼치는 날짜순 목록으로.
     const rest = page.locator('#careerView .cv-rest:not(.cv-old):not(.cv-minor)');
@@ -314,8 +318,8 @@ test.describe('my.txid.uk (apps/my)', () => {
       await expect(minor.locator('li .cv-plan')).toHaveCount(minorPlanned);
     } else await expect(minor).toHaveCount(0);
     // 자세한 내용이 있는 항목은 누르면 펼쳐진다.
-    // 병역은 내용을 바로 아래에 붙여 보이므로 펼치는 항목에서 뺀다.
-    const withMore = Object.keys(allow).filter((k) => k !== 'military').flatMap((k) => pub.profile[k] ?? []).filter((r) => r.main !== false && (r.detail || (r.history ?? []).length)).length;
+    // 병역은 내용을 바로 아래에 붙여 보이므로, 수료 배지는 설명을 창에 띄우므로 펼치는 항목에서 뺀다.
+    const withMore = Object.keys(allow).filter((k) => k !== 'military' && k !== 'badges').flatMap((k) => pub.profile[k] ?? []).filter((r) => r.main !== false && (r.detail || (r.history ?? []).length)).length;
     await expect(page.locator('#careerView details:not(.cv-rest)')).toHaveCount(withMore);
     if (withMore) {
       const first = page.locator('#careerView details:not(.cv-rest)').first();
