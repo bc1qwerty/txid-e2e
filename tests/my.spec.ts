@@ -268,14 +268,25 @@ test.describe('my.txid.uk (apps/my)', () => {
       training: ['name', 'org', 'from', 'to', 'hours', 'planned', 'minor'], career: ['org', 'from', 'to', 'title', 'work'],
       grades: ['name', 'level', 'issuer', 'date', 'next'], awards: ['name', 'issuer', 'date'], tests: ['name', 'score', 'best', 'date', 'expires', 'issuer'],
       military: ['name', 'from', 'to'], activities: ['name', 'from', 'to'], volunteer: ['name', 'org', 'from', 'to'],
-      exams: ['name', 'stage', 'round', 'date', 'result', 'issuer'] };
+      exams: ['name', 'stage', 'round', 'date', 'result', 'issuer'], badges: ['name', 'issuer', 'date', 'url', 'img'] };
     const common = ['detail', 'history']; // 눌러서 펼치는 설명·지난 기록 표
     for (const [kind, ok] of Object.entries(allow)) {
       for (const row of pub.profile[kind] ?? []) for (const k of Object.keys(row)) expect([...ok, ...common], `${kind}.${k}`).toContain(k);
     }
     const mainCerts = (pub.profile.certs ?? []).filter((c: Row) => c.main !== false), restCerts = (pub.profile.certs ?? []).filter((c: Row) => c.main === false);
     await page.goto(BASE + '/@seowondeuk/#career');
-    await expect(page.locator('#careerView .cv-cert')).toHaveCount(mainCerts.length + (pub.profile.grades ?? []).length + (pub.profile.tests ?? []).length); // 주요 자격증·등급·어학 카드
+    const badges = pub.profile.badges ?? [];
+    await expect(page.locator('#careerView .cv-cert')).toHaveCount(mainCerts.length + badges.length + (pub.profile.grades ?? []).length + (pub.profile.tests ?? []).length); // 주요 자격증·수료 배지·등급·어학 카드
+    // 수료 배지(2026-12-22): 접힌 카드, 펼치면 발급처 확인 주소로 가는 «증명 보기»(https 만, 새 창).
+    if (badges.length) {
+      await expect(page.locator('#careerView details.cv-badge')).toHaveCount(badges.length);
+      const cred = page.locator('#careerView details.cv-badge a.cv-cred').first();
+      await expect(cred).toBeHidden();
+      await page.locator('#careerView details.cv-badge > summary').first().click();
+      await expect(cred).toBeVisible();
+      expect(await cred.getAttribute('href')).toMatch(/^https:\/\//);
+      expect(await cred.getAttribute('rel')).toBe('noopener');
+    }
     // 나머지 자격(main:false)은 눌러서 펼치는 날짜순 목록으로.
     const rest = page.locator('#careerView .cv-rest:not(.cv-old):not(.cv-minor)');
     if (restCerts.length) {
@@ -292,13 +303,15 @@ test.describe('my.txid.uk (apps/my)', () => {
       await old.locator('> summary').click();
       await expect(page.locator('#careerView .cv-yr li')).toHaveCount(done);
     }
-    // 덜 중요한 교육(minor)은 맨 아래 «그 밖의 교육» 에 접혀 있다(2026-11-29).
-    const minorRows = (pub.profile.training ?? []).filter((r: Row) => !r.planned && r.minor).length;
+    // 덜 중요한 교육(minor)은 맨 아래 «그 밖의 교육» 에 접혀 있다(2026-11-29). 들을 예정인 온라인 강의(minor·planned)도 여기에 «예정» 으로(2026-12-22).
+    const minorRows = (pub.profile.training ?? []).filter((r: Row) => r.minor).length;
+    const minorPlanned = (pub.profile.training ?? []).filter((r: Row) => r.minor && r.planned).length;
     const minor = page.locator('#careerView .cv-minor');
     if (minorRows) {
       await expect(minor.locator('ol')).toBeHidden();
       await minor.locator('> summary').click();
       await expect(minor.locator('li')).toHaveCount(minorRows);
+      await expect(minor.locator('li .cv-plan')).toHaveCount(minorPlanned);
     } else await expect(minor).toHaveCount(0);
     // 자세한 내용이 있는 항목은 누르면 펼쳐진다.
     // 병역은 내용을 바로 아래에 붙여 보이므로 펼치는 항목에서 뺀다.
