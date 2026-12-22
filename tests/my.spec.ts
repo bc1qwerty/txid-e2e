@@ -206,7 +206,7 @@ test.describe('my.txid.uk (apps/my)', () => {
     const pub = await (await request.get(API + '/public')).json();
     const race = pub.activities.find((a: Row) => a.race);
     await page.goto(BASE + '/@seowondeuk/#' + race.id);
-    await expect(page.locator('#dIn .d-stats .d-group')).toHaveText(['기록', '코스', '몸', '발놀림']);
+    await expect(page.locator('#dIn .d-stats .d-group')).toHaveText(['기록', '코스', '몸', '발놀림', '날씨']);  // 날씨: 운동 시각의 날씨(2026-12-22)
     // 묶음마다 빈 칸이 남지 않는다: 칸 수가 홀수면 마지막 칸이 한 줄을 쓴다.
     const odd = await page.locator('#dIn .d-stats').evaluate((box) => {
       const groups: Element[][] = [];
