@@ -1,0 +1,173 @@
+{
+ "home": [
+  "https://txid.uk/#main",
+  "https://txid.uk/en/",
+  "https://txid.uk/ja/"
+ ],
+ "www": [
+  "https://www.txid.uk/#app",
+  "https://www.txid.uk/mining",
+  "https://www.txid.uk/halving",
+  "https://www.txid.uk/block/000000000000000000008c1d5e78c63aaa07a2069ad1f3e5c55d59acfcc19de5",
+  "https://www.txid.uk/block/00000000000000000000f6da252d0c07d5c1e7cd6623d8e7ef7c0764879485c6",
+  "https://www.txid.uk/block/00000000000000000001b8465dab494757f650aa3de17c5627989ac8800d21a7",
+  "https://www.txid.uk/block/00000000000000000000cfa1b9d18e70c65ff346e491540ab2425a4869f3f9f6",
+  "https://www.txid.uk/block/000000000000000000000c54a7c72780a5db06b6c4f458cdeb11c08083b4b9bd",
+  "https://www.txid.uk/block/00000000000000000001dc25c9d3198411cc02a3484814802730d1d591f9751f"
+ ],
+ "apps": [
+  "https://apps.txid.uk/ko/#main",
+  "https://apps.txid.uk/ko/",
+  "https://apps.txid.uk/ko/real/",
+  "https://apps.txid.uk/ko/weather/",
+  "https://apps.txid.uk/ko/learn/",
+  "https://apps.txid.uk/ko/lib/",
+  "https://apps.txid.uk/ko/map/",
+  "https://apps.txid.uk/ko/my/",
+  "https://apps.txid.uk/ko/hse/"
+ ],
+ "community": [
+  "https://community.txid.uk/#main-content",
+  "https://community.txid.uk/board/hot/",
+  "https://community.txid.uk/board/qa/",
+  "https://community.txid.uk/board/article-talk/",
+  "https://community.txid.uk/board/book-club/",
+  "https://community.txid.uk/board/free/",
+  "https://community.txid.uk/attendance/",
+  "https://community.txid.uk/post/541/",
+  "https://community.txid.uk/search/"
+ ],
+ "company": [
+  "https://company.txid.uk/#main",
+  "https://company.txid.uk/construction",
+  "https://company.txid.uk/c/1248100998",
+  "https://company.txid.uk/c/p201812dc5442"
+ ],
+ "dash": [
+  "https://dash.txid.uk/#main",
+  "https://dash.txid.uk/analytics",
+  "https://dash.txid.uk/node"
+ ],
+ "dev": [
+  "https://dev.txid.uk/ko/#main",
+  "https://dev.txid.uk/ko/",
+  "https://dev.txid.uk/ko/tools/script-debugger/",
+  "https://dev.txid.uk/ko/bip/bip-32/"
+ ],
+ "ghs": [
+  "https://ghs.txid.uk/terms",
+  "https://ghs.txid.uk/privacy"
+ ],
+ "hse": [
+  "https://hse.txid.uk/#main",
+  "https://hse.txid.uk/saved",
+  "https://hse.txid.uk/find",
+  "https://hse.txid.uk/duties",
+  "https://hse.txid.uk/updates",
+  "https://hse.txid.uk/qa",
+  "https://hse.txid.uk/expc",
+  "https://hse.txid.uk/press",
+  "https://hse.txid.uk/search"
+ ],
+ "id": [
+  "https://id.txid.uk/ko/#main",
+  "https://id.txid.uk/ko/",
+  "https://id.txid.uk/ko/account/",
+  "https://id.txid.uk/ko/account/#nostr-key",
+  "https://id.txid.uk/ko/account/#lightning-address"
+ ],
+ "learn": [
+  "https://learn.txid.uk/en/",
+  "https://learn.txid.uk/ko/",
+  "https://learn.txid.uk/ja/"
+ ],
+ "lib": [
+  "https://lib.txid.uk/#main",
+  "https://lib.txid.uk/collection",
+  "https://lib.txid.uk/serial",
+  "https://lib.txid.uk/books",
+  "https://lib.txid.uk/authors",
+  "https://lib.txid.uk/years",
+  "https://lib.txid.uk/sources",
+  "https://lib.txid.uk/search",
+  "https://lib.txid.uk/library"
+ ],
+ "lokl": [],
+ "map": [],
+ "my": [
+  "https://my.txid.uk/#main"
+ ],
+ "news": [
+  "https://news.txid.uk/#main-content",
+  "https://news.txid.uk/category/bitcoin",
+  "https://news.txid.uk/category/macro",
+  "https://news.txid.uk/category/politics",
+  "https://news.txid.uk/category/opinion",
+  "https://news.txid.uk/digest",
+  "https://news.txid.uk/about",
+  "https://news.txid.uk/post/xrp-trades-at-079-as-reclaiming-080-becomes-the-first-test",
+  "https://news.txid.uk/digest/2026-12-21"
+ ],
+ "real": [
+  "https://real.txid.uk/#panel"
+ ],
+ "relay": [],
+ "shop": [
+  "https://shop.txid.uk/login?redirect=%2F#main",
+  "https://shop.txid.uk/reset-password",
+  "https://shop.txid.uk/admin/login",
+  "https://shop.txid.uk/legal/terms",
+  "https://shop.txid.uk/legal/privacy",
+  "https://shop.txid.uk/legal/withdrawal",
+  "https://shop.txid.uk/legal/business"
+ ],
+ "sim": [
+  "https://sim.txid.uk/ko/#main",
+  "https://sim.txid.uk/ko/",
+  "https://sim.txid.uk/ko/hash/",
+  "https://sim.txid.uk/ko/mining/",
+  "https://sim.txid.uk/ko/tx-builder/",
+  "https://sim.txid.uk/ko/blockchain/",
+  "https://sim.txid.uk/ko/keys/",
+  "https://sim.txid.uk/ko/merkle/"
+ ],
+ "status": [
+  "https://status.txid.uk/#main",
+  "https://status.txid.uk/incidents/",
+  "https://status.txid.uk/site/api-login/",
+  "https://status.txid.uk/site/api/",
+  "https://status.txid.uk/site/apps/",
+  "https://status.txid.uk/site/blog/",
+  "https://status.txid.uk/site/community/",
+  "https://status.txid.uk/site/dash-collect/",
+  "https://status.txid.uk/site/dash/"
+ ],
+ "tools": [
+  "https://tools.txid.uk/ko/#main",
+  "https://tools.txid.uk/ko/",
+  "https://tools.txid.uk/ko/address-validator/",
+  "https://tools.txid.uk/ko/script-decoder/",
+  "https://tools.txid.uk/ko/unit-converter/",
+  "https://tools.txid.uk/ko/fee-calculator/",
+  "https://tools.txid.uk/ko/bech32-decoder/",
+  "https://tools.txid.uk/ko/tx-broadcast/",
+  "https://tools.txid.uk/ko/opcode-ref/"
+ ],
+ "tx": [
+  "https://tx.txid.uk/ko/#main",
+  "https://tx.txid.uk/ko/"
+ ],
+ "txt": [
+  "https://txt.txid.uk/#main",
+  "https://txt.txid.uk/news/",
+  "https://txt.txid.uk/learn/",
+  "https://txt.txid.uk/news/digest/2026-12-21/",
+  "https://txt.txid.uk/news/post/xrp-trades-at-079-as-reclaiming-080-becomes-the-first-test/",
+  "https://txt.txid.uk/learn/en/articles/hardware-wallet-phishing/",
+  "https://txt.txid.uk/learn/ko/articles/hardware-wallet-phishing/",
+  "https://txt.txid.uk/learn/ja/articles/hardware-wallet-phishing/"
+ ],
+ "weather": [
+  "https://weather.txid.uk/#main"
+ ]
+}
